@@ -2,10 +2,10 @@
   --bg-dark: #111111;
   --bg-light: #f8f9fa;
   --surface: #ffffff;
-  --accent: #d96b00;       /* تباين ممتاز مع النص الأبيض */
+  --accent: #d96b00;
   --accent-hover: #b85800;
   --text-dark: #1e1e1e;
-  --text-muted: #525860;   /* تباين أوضح للنصوص الفرعية */
+  --text-muted: #525860;
   --border-color: #dee2e6;
   --radius: 14px;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
@@ -24,7 +24,7 @@ html {
 }
 
 body {
-  font-family: 'Cairo', sans-serif;
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-light);
   color: var(--text-dark);
   line-height: 1.6;
@@ -45,9 +45,6 @@ img {
   display: block;
 }
 
-/* ===================================================
-   ACCESSIBILITY (Skip Link & Focus Ring)
-   =================================================== */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -90,7 +87,6 @@ input:focus-visible,
   color: var(--accent);
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -131,7 +127,6 @@ input:focus-visible,
   width: 100%;
 }
 
-/* Header */
 .header {
   background-color: var(--bg-dark);
   color: #fff;
@@ -236,7 +231,6 @@ input:focus-visible,
   padding: 4px;
 }
 
-/* Hero Slider */
 .hero {
   position: relative;
   min-height: clamp(420px, 70vh, 620px);
@@ -254,13 +248,11 @@ input:focus-visible,
 .hero-slide {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
   display: flex;
   align-items: center;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.7s ease;
+  transition: opacity 0.6s ease;
 }
 
 .hero-slide.active {
@@ -268,7 +260,29 @@ input:focus-visible,
   pointer-events: auto;
 }
 
+.hero-slide.active:first-child {
+  transition: none;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(13, 13, 13, 0.92) 30%, rgba(13, 13, 13, 0.45) 100%);
+  z-index: 1;
+}
+
 .hero-content {
+  position: relative;
+  z-index: 2;
   max-width: 650px;
   color: #fff;
   padding: 40px 0;
@@ -348,7 +362,6 @@ input:focus-visible,
   border-radius: 8px;
 }
 
-/* Sections */
 .section {
   padding: 64px 0;
 }
@@ -384,7 +397,6 @@ input:focus-visible,
   font-size: 1rem;
 }
 
-/* Categories Grid */
 .categories-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -430,7 +442,6 @@ input:focus-visible,
   color: var(--accent);
 }
 
-/* Featured Dishes */
 .featured-header {
   display: flex;
   align-items: center;
@@ -569,7 +580,6 @@ input:focus-visible,
   color: #fff;
 }
 
-/* Footer */
 .footer {
   background: var(--bg-dark);
   color: #e6e6e6;
@@ -612,7 +622,6 @@ input:focus-visible,
   color: #cccccc;
 }
 
-/* Cart Drawer & Modals */
 .drawer-overlay,
 .modal-overlay {
   position: fixed;
@@ -725,7 +734,6 @@ input:focus-visible,
   margin-bottom: 14px;
 }
 
-/* Modal */
 .modal-overlay {
   display: flex;
   align-items: center;
@@ -770,7 +778,6 @@ input:focus-visible,
   font-size: 0.95rem;
 }
 
-/* Toast */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -793,11 +800,6 @@ input:focus-visible,
   transform: translateY(0);
 }
 
-/* ===================================================
-   MEDIA QUERIES (Full Coverage: Mobile, Tablet, Desktop > 900px)
-   =================================================== */
-
-/* Large Desktop (>= 1280px) */
 @media (min-width: 1280px) {
   .container {
     max-width: 1320px;
@@ -807,14 +809,12 @@ input:focus-visible,
   }
 }
 
-/* Standard Desktop (> 900px to 1279px) */
 @media (min-width: 901px) and (max-width: 1279px) {
   .dishes-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-/* Tablet (541px to 900px) */
 @media (max-width: 900px) {
   .nav {
     position: absolute;
@@ -850,7 +850,6 @@ input:focus-visible,
   }
 }
 
-/* Mobile (<= 540px) */
 @media (max-width: 540px) {
   .dishes-grid {
     grid-template-columns: 1fr;
