@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المذاق | مطعم ومقهى</title>
   <meta name="description" content="استمتع بألذ الأطباق العالمية والمحلية المحضرة بأجود المكونات وأعلى معايير الجودة في مطعم ومقهى المذاق.">
-
-  <!-- Mobile Meta Signals -->
   <meta name="theme-color" content="#d96b00">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,23 +13,18 @@
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3448/3448609.png">
   <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3448/3448609.png">
   <link rel="manifest" href="manifest.json">
-
-  <!-- Google Fonts (Cairo) -->
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=70" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- رابط التخطي لمستخدمي لوحة المفاتيح -->
   <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
 
-  <!-- Header / Navbar -->
   <header class="header" id="header">
     <div class="container header-inner">
       <a href="#home" class="logo" aria-label="المذاق مطعم ومقهى - الصفحة الرئيسية">
@@ -66,11 +59,11 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Slider Section -->
     <section class="hero" id="home" aria-label="العروض الرئيسية">
       <div class="hero-slider" id="heroSlider">
-        <!-- Slide 1 (h1 الوحيد في الصفحة) -->
-        <div class="hero-slide active" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=80');">
+        <div class="hero-slide active">
+          <img class="hero-bg-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=70" alt="طبق طعام طازج ومشوي من مطعم المذاق" width="1000" height="620" fetchpriority="high" decoding="sync">
+          <div class="hero-overlay" aria-hidden="true"></div>
           <div class="container hero-content">
             <h1 class="hero-title">استمتع بألذ الأطباق<br><span class="text-accent">تجربة فريدة من نوعها</span></h1>
             <p class="hero-desc">نقدم لك تشكيلة متنوعة من الأطباق العالمية والمحلية المحضرة بأجود المكونات وأعلى معايير الجودة.</p>
@@ -85,8 +78,9 @@
           </div>
         </div>
 
-        <!-- Slide 2 -->
-        <div class="hero-slide" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=80');">
+        <div class="hero-slide">
+          <img class="hero-bg-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=70" alt="برجر مشوي على اللهب مع الجبن الذائب" width="1000" height="620" loading="lazy" decoding="async">
+          <div class="hero-overlay" aria-hidden="true"></div>
           <div class="container hero-content">
             <h2 class="hero-title">برجر مشوي على اللهب<br><span class="text-accent">بنكهة لا تُقاوم</span></h2>
             <p class="hero-desc">لحم أنجوس طازج مع جبن الشيدر الذائب وصوص الشيف الخاص داخل خبز البريوش المحمص.</p>
@@ -101,8 +95,9 @@
           </div>
         </div>
 
-        <!-- Slide 3 -->
-        <div class="hero-slide" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1400&q=80');">
+        <div class="hero-slide">
+          <img class="hero-bg-img" src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1000&q=70" alt="ستيك لحم فاخر مشوي مع خضار سوتيه" width="1000" height="620" loading="lazy" decoding="async">
+          <div class="hero-overlay" aria-hidden="true"></div>
           <div class="container hero-content">
             <h2 class="hero-title">ستيك فاخر ومشويات<br><span class="text-accent">بأعلى معايير الطهي</span></h2>
             <p class="hero-desc">قطع لحم منتقاة بعناية ومشوية حسب درجة التسوية التي تفضلها مع الخضار السوتيه.</p>
@@ -118,13 +113,11 @@
         </div>
       </div>
 
-      <!-- Slider Controls -->
       <button type="button" class="slider-arrow prev" id="prevSlide" aria-label="الشريحة السابقة"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
       <button type="button" class="slider-arrow next" id="nextSlide" aria-label="الشريحة التالية"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
       <div class="slider-dots" id="sliderDots" role="tablist" aria-label="مؤشرات الشرائح"></div>
     </section>
 
-    <!-- Categories Section -->
     <section class="section categories-section" id="categories">
       <div class="container">
         <div class="section-header center">
@@ -137,13 +130,10 @@
           <p class="section-subtitle">مجموعة متنوعة من الأطباق الشهية</p>
         </div>
 
-        <div class="categories-grid" id="categoriesContainer">
-          <!-- Categories injected by JS -->
-        </div>
+        <div class="categories-grid" id="categoriesContainer"></div>
       </div>
     </section>
 
-    <!-- Featured Dishes Section -->
     <section class="section featured-section" id="featured">
       <div class="container">
         <div class="featured-header">
@@ -156,14 +146,11 @@
           </button>
         </div>
 
-        <div class="dishes-grid" id="dishesContainer">
-          <!-- Dishes injected by JS -->
-        </div>
+        <div class="dishes-grid" id="dishesContainer"></div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer" id="contact">
     <div class="container footer-grid">
       <div class="footer-col">
@@ -198,7 +185,6 @@
     </div>
   </footer>
 
-  <!-- Cart Drawer -->
   <div class="drawer-overlay" id="cartOverlay"></div>
   <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="سلة الطلبات">
     <div class="drawer-header">
@@ -215,7 +201,6 @@
     </div>
   </aside>
 
-  <!-- Reserve Table Modal -->
   <div class="modal-overlay" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveModalTitle">
     <div class="modal-content">
       <div class="modal-header">
@@ -242,9 +227,8 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
