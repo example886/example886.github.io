@@ -26,7 +26,88 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 8. رابط تخطي للتنقل بلوحة المفاتيح -->
+  <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
 
+  <!-- Header كما هو، مع إضافة aria-label على nav -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="المذاق مطعم ومقهى - الصفحة الرئيسية">
+        <i class="fa-solid fa-utensils logo-icon" aria-hidden="true"></i>
+        <div class="logo-text">
+          <span class="brand-name">المذاق</span>
+          <span class="brand-sub">مطعم و مقهى</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu" aria-label="التنقل الرئيسي">
+        <a href="#home" class="nav-link active">الرئيسية</a>
+        <a href="#categories" class="nav-link">القائمة</a>
+        <a href="#featured" class="nav-link">الأطباق المميزة</a>
+        <a href="#contact" class="nav-link">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="فتح سلة المشتريات">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-badge" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="btn btn-primary btn-reserve" id="openReserveBtn" aria-label="احجز طاولة">
+          <i class="fa-regular fa-calendar-check" aria-hidden="true"></i>
+          <span>احجز طاولة</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="فتح أو إغلاق القائمة" aria-expanded="false" aria-controls="navMenu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Slider: الشريحة الأولى فقط h1، والباقي h2 -->
+    <section class="hero" id="home" aria-label="العروض الرئيسية">
+      <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide active" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=80');">
+          <div class="container hero-content">
+            <h1 class="hero-title">استمتع بألذ الأطباق<br><span class="text-accent">تجربة فريدة من نوعها</span></h1>
+            <p class="hero-desc">نقدم لك تشكيلة متنوعة من الأطباق العالمية والمحلية المحضرة بأجود المكونات وأعلى معايير الجودة.</p>
+            <div class="hero-buttons">
+              <a href="#featured" class="btn btn-primary"><i class="fa-solid fa-utensils" aria-hidden="true"></i> استعرض القائمة</a>
+              <button type="button" class="btn btn-outline" onclick="openModal('reserveModal')"><i class="fa-regular fa-calendar" aria-hidden="true"></i> احجز طاولة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=80');">
+          <div class="container hero-content">
+            <h2 class="hero-title">برجر مشوي على اللهب<br><span class="text-accent">بنكهة لا تُقاوم</span></h2>
+            <p class="hero-desc">لحم أنجوس طازج مع جبن الشيدر الذائب وصوص الشيف الخاص داخل خبز البريوش المحمص.</p>
+            <div class="hero-buttons">
+              <a href="#featured" class="btn btn-primary"><i class="fa-solid fa-fire" aria-hidden="true"></i> اطلب الآن</a>
+              <button type="button" class="btn btn-outline" onclick="openModal('reserveModal')"><i class="fa-regular fa-calendar" aria-hidden="true"></i> احجز طاولة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1400&q=80');">
+          <div class="container hero-content">
+            <h2 class="hero-title">ستيك فاخر ومشويات<br><span class="text-accent">بأعلى معايير الطهي</span></h2>
+            <p class="hero-desc">قطع لحم منتقاة بعناية ومشوية حسب درجة التسوية التي تفضلها مع الخضار السوتيه.</p>
+            <div class="hero-buttons">
+              <a href="#featured" class="btn btn-primary"><i class="fa-solid fa-utensils" aria-hidden="true"></i> استعرض القائمة</a>
+              <button type="button" class="btn btn-outline" onclick="openModal('reserveModal')"><i class="fa-regular fa-calendar" aria-hidden="true"></i> احجز طاولة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="slider-arrow prev" id="prevSlide" aria-label="الشريحة السابقة"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      <button type="button" class="slider-arrow next" id="nextSlide" aria-label="الشريحة التالية"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <div class="slider-dots" id="sliderDots" role="tablist" aria-label="مؤشرات الشرائح"></div>
+    </section>
+
+    <!-- باقي الأقسام داخل <main> كما هي -->
+  </main>
   <!-- Header / Navbar -->
   <header class="header" id="header">
     <div class="container header-inner">
