@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المذاق | مطعم ومقهى</title>
+  <meta name="description" content="استمتع بألذ الأطباق العالمية والمحلية المحضرة بأجود المكونات.">
+
+  <meta name="theme-color" content="#ff8800">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="المذاق">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3448/3448609.png">
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3448/3448609.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Google Fonts (Cairo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <i class="fa-solid fa-utensils logo-icon"></i>
+        <div class="logo-text">
+          <span class="brand-name">المذاق</span>
+          <span class="brand-sub">مطعم و مقهى</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="navMenu">
+        <a href="#home" class="nav-link active">الرئيسية</a>
+        <a href="#categories" class="nav-link">القائمة</a>
+        <a href="#featured" class="nav-link">الأطباق المميزة</a>
+        <a href="#contact" class="nav-link">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn" aria-label="سلة المشتريات">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="btn btn-primary btn-reserve" id="openReserveBtn">
+          <i class="fa-regular fa-calendar-check"></i>
+          <span>احجز طاولة</span>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="القائمة">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Slider Section -->
+  <section class="hero" id="home">
+    <div class="hero-slider" id="heroSlider">
+      <!-- Slide 1 -->
+      <div class="hero-slide active" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=80');">
+        <div class="container hero-content">
+          <h1 class="hero-title">استمتع بألذ الأطباق<br><span class="text-accent">تجربة فريدة من نوعها</span></h1>
+          <p class="hero-desc">نقدم لك تشكيلة متنوعة من الأطباق العالمية والمحلية المحضرة بأجود المكونات وأعلى معايير الجودة.</p>
+          <div class="hero-buttons">
+            <a href="#featured" class="btn btn-primary">
+              <i class="fa-solid fa-utensils"></i> استعرض القائمة
+            </a>
+            <button class="btn btn-outline" onclick="openModal('reserveModal')">
+              <i class="fa-regular fa-calendar"></i> احجز طاولة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="hero-slide" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1400&q=80');">
+        <div class="container hero-content">
+          <h1 class="hero-title">برجر مشوي على اللهب<br><span class="text-accent">بنكهة لا تُقاوم</span></h1>
+          <p class="hero-desc">لحم أنجوس طازج مع جبن الشيدر الذائب وصوص الشيف الخاص داخل خبز البريوش المحمص.</p>
+          <div class="hero-buttons">
+            <a href="#featured" class="btn btn-primary">
+              <i class="fa-solid fa-fire"></i> اطلب الآن
+            </a>
+            <button class="btn btn-outline" onclick="openModal('reserveModal')">
+              <i class="fa-regular fa-calendar"></i> احجز طاولة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="hero-slide" style="background-image: linear-gradient(to left, rgba(13,13,13,0.92) 30%, rgba(13,13,13,0.45) 100%), url('https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1400&q=80');">
+        <div class="container hero-content">
+          <h1 class="hero-title">ستيك فاخر ومشويات<br><span class="text-accent">بأعلى معايير الطهي</span></h1>
+          <p class="hero-desc">قطع لحم منتقاة بعناية ومشوية حسب درجة التسوية التي تفضلها مع الخضار السوتيه.</p>
+          <div class="hero-buttons">
+            <a href="#featured" class="btn btn-primary">
+              <i class="fa-solid fa-utensils"></i> استعرض القائمة
+            </a>
+            <button class="btn btn-outline" onclick="openModal('reserveModal')">
+              <i class="fa-regular fa-calendar"></i> احجز طاولة
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Controls -->
+    <button class="slider-arrow prev" id="prevSlide" aria-label="السابق"><i class="fa-solid fa-chevron-right"></i></button>
+    <button class="slider-arrow next" id="nextSlide" aria-label="التالي"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section categories-section" id="categories">
+    <div class="container">
+      <div class="section-header center">
+        <h2 class="section-title">تصفح قائمتنا</h2>
+        <div class="title-divider">
+          <span class="line"></span>
+          <i class="fa-solid fa-utensils"></i>
+          <span class="line"></span>
+        </div>
+        <p class="section-subtitle">مجموعة متنوعة من الأطباق الشهية</p>
+      </div>
+
+      <div class="categories-grid" id="categoriesContainer">
+        <!-- Categories injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Dishes Section -->
+  <section class="section featured-section" id="featured">
+    <div class="container">
+      <div class="featured-header">
+        <div class="title-wrap">
+          <h2 class="section-title">أطباقنا المميزة</h2>
+          <span class="accent-bar"></span>
+        </div>
+        <button class="view-all-btn" onclick="filterByCategory('all')">
+          عرض الكل <i class="fa-solid fa-arrow-left"></i>
+        </button>
+      </div>
+
+      <div class="dishes-grid" id="dishesContainer">
+        <!-- Dishes injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="logo">
+          <i class="fa-solid fa-utensils logo-icon"></i>
+          <div class="logo-text">
+            <span class="brand-name">المذاق</span>
+            <span class="brand-sub">مطعم و مقهى</span>
+          </div>
+        </a>
+        <p class="footer-desc">نقدم لك تجربة طعام استثنائية تجمع بين الأصالة والعصرية باستخدام أفضل المكونات الطازجة يومياً.</p>
+      </div>
+      <div class="footer-col">
+        <h3>روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#categories">القائمة</a></li>
+          <li><a href="#featured">الأطباق المميزة</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>تواصل معنا</h3>
+        <ul class="footer-links">
+          <li><i class="fa-solid fa-location-dot text-accent"></i> الرياض، طريق الملك فهد</li>
+          <li><i class="fa-solid fa-phone text-accent"></i> +966 50 000 0000</li>
+          <li><i class="fa-regular fa-clock text-accent"></i> يومياً: 12:00 ظهراً - 1:00 صباحاً</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>جميع الحقوق محفوظة © 2026 مطعم ومقهى المذاق</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-cart-shopping text-accent"></i> سلة الطلبات</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span>الإجمالي:</span>
+        <strong id="cartTotal">0 ر.س</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- Reserve Table Modal -->
+  <div class="modal-overlay" id="reserveModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>حجز طاولة</h3>
+        <button class="close-btn" onclick="closeModal('reserveModal')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="reserveForm" class="modal-form">
+        <div class="form-group">
+          <label for="guestName">الاسم الكامل</label>
+          <input type="text" id="guestName" required placeholder="مثال: أحمد محمد">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guestCount">عدد الأشخاص</label>
+            <input type="number" id="guestCount" min="1" max="20" value="2" required>
+          </div>
+          <div class="form-group">
+            <label for="reserveTime">الوقت</label>
+            <input type="time" id="reserveTime" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">تأكيد الحجز</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
