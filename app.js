@@ -52,8 +52,16 @@ const dishes = [
 ];
 
 let activeCategory = 'all';
-let cart = JSON.parse(localStorage.getItem('almazaq_cart')) || [];
-let favorites = JSON.parse(localStorage.getItem('almazaq_favs')) || [];
+let cart = [];
+let favorites = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem('almazaq_cart')) || [];
+  favorites = JSON.parse(localStorage.getItem('almazaq_favs')) || [];
+} catch (e) {
+  cart = [];
+  favorites = [];
+}
 
 // Initialize App
 document.addEventListener('DOMContentLoaded', () => {
@@ -68,8 +76,8 @@ document.addEventListener('DOMContentLoaded', () => {
 function renderCategories() {
   const container = document.getElementById('categoriesContainer');
   container.innerHTML = categories.map(cat => `
-    <button class="cat-card ${cat.id === activeCategory ? 'active' : ''}" onclick="filterByCategory('${cat.id}')">
-      <i class="${cat.icon}"></i>
+    <button type="button" class="cat-card ${cat.id === activeCategory ? 'active' : ''}" aria-pressed="${cat.id === activeCategory}" onclick="filterByCategory('${cat.id}')">
+      <i class="${cat.icon}" aria-hidden="true"></i>
       <span>${cat.name}</span>
     </button>
   `).join('');
@@ -85,9 +93,9 @@ function renderDishes() {
     return `
       <article class="dish-card">
         <div class="dish-img-wrap">
-          <img src="${dish.img}" alt="${dish.name}" loading="lazy">
-          <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${dish.id})" aria-label="إضافة للمفضلة">
-            <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+          <img src="${dish.img}" alt="طبق ${dish.name}" loading="lazy">
+          <button type="button" class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${dish.id})" aria-label="${isFav ? 'إزالة ' + dish.name + ' من المفضلة' : 'إضافة ' + dish.name + ' إلى المفضلة'}" aria-pressed="${isFav}">
+            <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart" aria-hidden="true"></i>
           </button>
         </div>
         <div class="dish-body">
@@ -95,8 +103,8 @@ function renderDishes() {
             <h3 class="dish-title">${dish.name}</h3>
             <span class="dish-price">${dish.price} ر.س</span>
           </div>
-          <button class="add-to-cart-btn" onclick="addToCart(${dish.id})">
-            <i class="fa-solid fa-plus"></i> أضف للسلة
+          <button type="button" class="add-to-cart-btn" onclick="addToCart(${dish.id})" aria-label="إضافة ${dish.name} إلى السلة">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> أضف للسلة
           </button>
         </div>
       </article>
@@ -116,9 +124,11 @@ function toggleFav(id) {
     showToast('تمت الإزالة من المفضلة');
   } else {
     favorites.push(id);
-    showToast('تمت الإضافة إلى المفضلة ❤️');
+    showToast('تمت الإضافة إلى المفضلة');
   }
-  localStorage.setItem('almazaq_favs', JSON.stringify(favorites));
+  try {
+    localStorage.setItem('almazaq_favs', JSON.stringify(favorites));
+  } catch (e) {}
   renderDishes();
 }
 
@@ -146,7 +156,9 @@ function changeQty(id, delta) {
 }
 
 function saveAndUpdateCart() {
-  localStorage.setItem('almazaq_cart', JSON.stringify(cart));
+  try {
+    localStorage.setItem('almazaq_cart', JSON.stringify(cart));
+  } catch (e) {}
   updateCartUI();
 }
 
@@ -162,20 +174,20 @@ function updateCartUI() {
   totalEl.textContent = `${totalPrice} ر.س`;
 
   if (cart.length === 0) {
-    container.innerHTML = '<p style="text-align:center; color:#6c757d; margin-top:40px;">السلة فارغة حالياً</p>';
+    container.innerHTML = '<p style="text-align:center; color:#525860; margin-top:40px;">السلة فارغة حالياً</p>';
     return;
   }
 
   container.innerHTML = cart.map(item => `
     <div class="cart-item">
-      <img src="${item.img}" alt="${item.name}">
+      <img src="${item.img}" alt="طبق ${item.name}">
       <div class="cart-item-info">
         <strong>${item.name}</strong>
         <div class="text-accent">${item.price * item.qty} ر.س</div>
         <div class="cart-item-qty">
-          <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+          <button type="button" class="qty-btn" aria-label="تقليل كمية ${item.name}" onclick="changeQty(${item.id}, -1)">-</button>
           <span>${item.qty}</span>
-          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          <button type="button" class="qty-btn" aria-label="زيادة كمية ${item.name}" onclick="changeQty(${item.id}, 1)">+</button>
         </div>
       </div>
     </div>
@@ -189,7 +201,7 @@ function initSlider() {
   const dotsContainer = document.getElementById('sliderDots');
 
   dotsContainer.innerHTML = Array.from(slides).map((_, idx) =>
-    `<span class="dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})"></span>`
+    `<button type="button" class="dot ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${idx === 0}" aria-label="الانتقال إلى الشريحة ${idx + 1}" onclick="goToSlide(${idx})"></button>`
   ).join('');
 
   document.getElementById('nextSlide').onclick = () => goToSlide((currentSlide + 1) % slides.length);
@@ -203,9 +215,12 @@ function goToSlide(index) {
   const dots = document.querySelectorAll('.dot');
   slides[currentSlide].classList.remove('active');
   dots[currentSlide].classList.remove('active');
+  dots[currentSlide].setAttribute('aria-selected', 'false');
+
   currentSlide = index;
   slides[currentSlide].classList.add('active');
   dots[currentSlide].classList.add('active');
+  dots[currentSlide].setAttribute('aria-selected', 'true');
 }
 
 // Modals & Events
@@ -217,20 +232,24 @@ function closeModal(id) {
   document.getElementById(id).classList.remove('active');
 }
 
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('active');
+  document.getElementById('cartOverlay').classList.remove('active');
+}
+
 function setupEventListeners() {
   const mobileToggle = document.getElementById('mobileToggle');
   const navMenu = document.getElementById('navMenu');
-  mobileToggle.onclick = () => navMenu.classList.toggle('active');
+  mobileToggle.onclick = () => {
+    const isOpen = navMenu.classList.toggle('active');
+    mobileToggle.setAttribute('aria-expanded', isOpen);
+  };
 
   const cartDrawer = document.getElementById('cartDrawer');
   const cartOverlay = document.getElementById('cartOverlay');
   document.getElementById('openCartBtn').onclick = () => {
     cartDrawer.classList.add('active');
     cartOverlay.classList.add('active');
-  };
-  const closeCart = () => {
-    cartDrawer.classList.remove('active');
-    cartOverlay.classList.remove('active');
   };
   document.getElementById('closeCartBtn').onclick = closeCart;
   cartOverlay.onclick = closeCart;
@@ -252,6 +271,14 @@ function setupEventListeners() {
     closeCart();
     showToast('تم إرسال طلبك بنجاح! شكراً لك');
   };
+
+  // إغلاق السلة والنافذة بزر Escape من الكيبورد
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeCart();
+      closeModal('reserveModal');
+    }
+  });
 }
 
 function showToast(msg) {
@@ -260,25 +287,3 @@ function showToast(msg) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2800);
 }
-// في دالة updateCartUI داخل أزرار الكمية:
-<button type="button" class="qty-btn" aria-label="تقليل كمية ${item.name}" onclick="changeQty(${item.id}, -1)">-</button>
-<span>${item.qty}</span>
-<button type="button" class="qty-btn" aria-label="زيادة كمية ${item.name}" onclick="changeQty(${item.id}, 1)">+</button>
-
-// في دالة initSlider داخل dotsContainer:
-dotsContainer.innerHTML = Array.from(slides).map((_, idx) =>
-  `<button type="button" class="dot ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${idx === 0}" aria-label="الانتقال إلى الشريحة ${idx + 1}" onclick="goToSlide(${idx})"></button>`
-).join('');
-
-// في دالة setupEventListeners لإغلاق السلة والنافذة بزر Escape وتحديث aria-expanded:
-mobileToggle.onclick = () => {
-  const isOpen = navMenu.classList.toggle('active');
-  mobileToggle.setAttribute('aria-expanded', isOpen);
-};
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeCart();
-    closeModal('reserveModal');
-  }
-});
