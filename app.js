@@ -260,3 +260,25 @@ function showToast(msg) {
   toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2800);
 }
+// في دالة updateCartUI داخل أزرار الكمية:
+<button type="button" class="qty-btn" aria-label="تقليل كمية ${item.name}" onclick="changeQty(${item.id}, -1)">-</button>
+<span>${item.qty}</span>
+<button type="button" class="qty-btn" aria-label="زيادة كمية ${item.name}" onclick="changeQty(${item.id}, 1)">+</button>
+
+// في دالة initSlider داخل dotsContainer:
+dotsContainer.innerHTML = Array.from(slides).map((_, idx) =>
+  `<button type="button" class="dot ${idx === 0 ? 'active' : ''}" role="tab" aria-selected="${idx === 0}" aria-label="الانتقال إلى الشريحة ${idx + 1}" onclick="goToSlide(${idx})"></button>`
+).join('');
+
+// في دالة setupEventListeners لإغلاق السلة والنافذة بزر Escape وتحديث aria-expanded:
+mobileToggle.onclick = () => {
+  const isOpen = navMenu.classList.toggle('active');
+  mobileToggle.setAttribute('aria-expanded', isOpen);
+};
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeCart();
+    closeModal('reserveModal');
+  }
+});
