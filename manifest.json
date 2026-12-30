@@ -2,7 +2,11 @@
   "name": "المذاق | مطعم ومقهى",
   "short_name": "المذاق",
   "description": "استمتع بألذ الأطباق العالمية والمحلية - تجربة فريدة من نوعها",
-  "start_url": "./index.html",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0d0d0d",
   "theme_color": "#d96b00",
@@ -10,13 +14,15 @@
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/3448/3448609.png",
-      "sizes": "192x192",
-      "type": "image/png"
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "https://cdn-icons-png.flaticon.com/512/3448/3448609.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
