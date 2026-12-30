@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المذاق | مطعم ومقهى</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#d96b00">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="description" content="استمتع بألذ الأطباق العالمية والمحلية المحضرة بأجود المكونات وأعلى معايير الجودة في مطعم ومقهى المذاق.">
   <meta name="theme-color" content="#d96b00">
   <meta name="mobile-web-app-capable" content="yes">
@@ -230,5 +233,12 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js" defer></script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js');
+  });
+}
+  </script>
 </body>
 </html>
